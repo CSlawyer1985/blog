@@ -2,51 +2,75 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://chenshi.ai/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://chenshi.ai/articles/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://chenshi.ai/about</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://chenshi.ai/categories/ai-law/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://chenshi.ai/categories/legal-practice/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://chenshi.ai/categories/industry/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://chenshi.ai/categories/methodology/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://chenshi.ai/categories/data-analysis/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chenshi.ai/articles/2026-12-02-别让-Personal-Agent-直接干重活-它最好的位置是-调度中枢/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chenshi.ai/articles/2026-11-29-贷款罚息改为协商-日利率改按365天折算-存量合同要重算吗/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chenshi.ai/articles/2026-11-27-当大模型开始向律师买数据-我们正在交出什么/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chenshi.ai/articles/2026-11-26-AI出初稿-律师尽责任-一名律师在华东律师论坛上的真实手记/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chenshi.ai/articles/2026-11-24-大模型是电力-Harness-是配电网-如何给-AI-装上-海马体-与-丘脑/</loc>

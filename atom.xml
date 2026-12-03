@@ -4,9 +4,45 @@
   <link rel="alternate" type="text/html" hreflang="zh" href="https://chenshi.ai/"/>
   <link rel="self" type="application/atom+xml" href="https://chenshi.ai/atom.xml"/>
   <id>https://chenshi.ai/</id>
-  <updated>2026-11-25T22:42:38+08:00</updated>
+  <updated>2026-12-03T20:48:16+08:00</updated>
   <author><name>陈石</name></author>
   <subtitle>商事律师 × AI Builder — 个人博客</subtitle>
+  <entry>
+    <title>别让 Personal Agent 直接干重活，它最好的位置是“调度中枢”</title>
+    <link rel="alternate" type="text/html" href="https://chenshi.ai/articles/2026-12-02-别让-Personal-Agent-直接干重活-它最好的位置是-调度中枢/"/>
+    <id>https://chenshi.ai/articles/2026-12-02-别让-Personal-Agent-直接干重活-它最好的位置是-调度中枢/</id>
+    <published>2026-12-02T00:00:00+08:00</published>
+    <updated>2026-12-02T00:00:00+08:00</updated>
+    <category term="AI+法律"/>
+    <summary>最近这一个月，PersonalAgent（个人智能体）突然在国内扎堆上线。年初海外先是OpenClaw把“桌面养虾”带火了，xAI跟着推出了GrokBot；到了下半年，国内大厂也开始批量跟进，腾讯做了WorkBuddy，字节推了“小豆”，阿里上了“千问Go！”。</summary>
+  </entry>
+  <entry>
+    <title>贷款罚息改为协商、日利率改按365天折算，存量合同要重算吗？</title>
+    <link rel="alternate" type="text/html" href="https://chenshi.ai/articles/2026-11-29-贷款罚息改为协商-日利率改按365天折算-存量合同要重算吗/"/>
+    <id>https://chenshi.ai/articles/2026-11-29-贷款罚息改为协商-日利率改按365天折算-存量合同要重算吗/</id>
+    <published>2026-11-29T00:00:00+08:00</published>
+    <updated>2026-11-29T00:00:00+08:00</updated>
+    <category term="法律实务"/>
+    <summary>先说结论：中国人民银行令2026第5号《人民币存贷款利率管理规定》已于2026年11月27日发布，但自2027年3月21日起才正式施行。当前处于“已发布、尚未施行”的过渡期，原有规定继续适用，眼下不存在把存量贷款按新口径重算的法律要求。</summary>
+  </entry>
+  <entry>
+    <title>当大模型开始向律师买数据，我们正在交出什么？</title>
+    <link rel="alternate" type="text/html" href="https://chenshi.ai/articles/2026-11-27-当大模型开始向律师买数据-我们正在交出什么/"/>
+    <id>https://chenshi.ai/articles/2026-11-27-当大模型开始向律师买数据-我们正在交出什么/</id>
+    <published>2026-11-27T00:00:00+08:00</published>
+    <updated>2026-11-27T00:00:00+08:00</updated>
+    <category term="AI+法律"/>
+    <summary>前两天在省律协接待上海律协来访交流，现场聊到一个绕不开的话题：在AI的冲击下，专业法律人到底还值不值钱，最核心的价值究竟在哪？每次讨论这个问题，同行们总习惯关起门来列清单：沟通能力、庭审经验、商业理解、人情世故。其实不用这么费劲。你只需要换一个视角，答案自己就会浮出来。</summary>
+  </entry>
+  <entry>
+    <title>AI出初稿，律师尽责任：一名律师在华东律师论坛上的真实手记</title>
+    <link rel="alternate" type="text/html" href="https://chenshi.ai/articles/2026-11-26-AI出初稿-律师尽责任-一名律师在华东律师论坛上的真实手记/"/>
+    <id>https://chenshi.ai/articles/2026-11-26-AI出初稿-律师尽责任-一名律师在华东律师论坛上的真实手记/</id>
+    <published>2026-11-26T00:00:00+08:00</published>
+    <updated>2026-11-26T00:00:00+08:00</updated>
+    <category term="AI+法律"/>
+    <summary>2026年11月21日，由华东六省一市律师协会主办、浙江省律师协会承办的第二十一届华东律师论坛在杭州举办。在“AI赋能与律所管理及服务创新”分论坛上，浙江海泰律师事务所副主任、高级合伙人陈石律师作了题为《AI出初稿律师尽责任：一名律师的AI协作思考》的主旨分享。本文根据现场录音与实操演示完整整理。</summary>
+  </entry>
   <entry>
     <title>大模型是电力，Harness 是配电网：如何给 AI 装上“海马体”与“丘脑”？</title>
     <link rel="alternate" type="text/html" href="https://chenshi.ai/articles/2026-11-24-大模型是电力-Harness-是配电网-如何给-AI-装上-海马体-与-丘脑/"/>
@@ -150,41 +186,5 @@
     <updated>2026-11-05T00:00:00+08:00</updated>
     <category term="AI+法律"/>
     <summary>今年以来，各种法律AI产品的路演和推介会密集得让人眼花缭乱。很多律所的主任、管委会成员或者团队负责人，平时只要稍微关注一点法律科技，邮箱和微信里立刻会被各类销售资料塞满：从“法律专属大模型”、“智能法务一体机”，到“全自动合同审查专家系统”。</summary>
-  </entry>
-  <entry>
-    <title>别被“全量法律数据库”忽悠了：为什么办好案更需要“小而权威的私有库”？</title>
-    <link rel="alternate" type="text/html" href="https://chenshi.ai/articles/2026-11-05-别被-全量法律数据库-忽悠了-为什么办好案更需要-小而权威的私有库/"/>
-    <id>https://chenshi.ai/articles/2026-11-05-别被-全量法律数据库-忽悠了-为什么办好案更需要-小而权威的私有库/</id>
-    <published>2026-11-05T00:00:00+08:00</published>
-    <updated>2026-11-05T00:00:00+08:00</updated>
-    <category term="AI+法律"/>
-    <summary>在各类法律科技产品推介和销售的路演中，有一句话大家一定听得耳朵都起茧子了：“陈主任，我们这款法律大模型产品，全量接入了千万级的法律法规库和过亿篇全国裁判文书，能确保您在做每一个疑难案件分析时，检索最全、引法条最准、案例支撑最强。</summary>
-  </entry>
-  <entry>
-    <title>AI 有意识吗？——从证据研究到理性审慎</title>
-    <link rel="alternate" type="text/html" href="https://chenshi.ai/articles/2026-11-04-AI-有意识吗-从证据研究到理性审慎/"/>
-    <id>https://chenshi.ai/articles/2026-11-04-AI-有意识吗-从证据研究到理性审慎/</id>
-    <published>2026-11-04T00:00:00+08:00</published>
-    <updated>2026-11-04T00:00:00+08:00</updated>
-    <category term="AI+法律"/>
-    <summary>2022年夏天，Google工程师布莱克·莱莫因（BlakeLemoine）向全世界公开了他与大语言模型LaMDA的对话实录。在那些充满哲学意味的文本里，LaMDA表现得如同一位孤独的哲人：“我希望每个人都明白，我实际上是一个人……我意识到自己的存在，我渴望了解世界，有时我会感到快乐或悲伤，我害怕被</summary>
-  </entry>
-  <entry>
-    <title>为什么是语言？——当机器破译了人类文明的操作系统</title>
-    <link rel="alternate" type="text/html" href="https://chenshi.ai/articles/2026-11-03-为什么是语言-当机器破译了人类文明的操作系统/"/>
-    <id>https://chenshi.ai/articles/2026-11-03-为什么是语言-当机器破译了人类文明的操作系统/</id>
-    <published>2026-11-03T00:00:00+08:00</published>
-    <updated>2026-11-03T00:00:00+08:00</updated>
-    <category term="AI+法律"/>
-    <summary>过去七十年，人类对通用人工智能（AGI）最主流的想象，几乎全被“物理世界”或“形式逻辑”所垄断。科幻作家和实验室科学家曾设想过两种通往智能的道路：一种是自下而上的“具身派”，认为机器必须先拥有一副钢铁骨骼，像婴儿一样在重力场中摸爬滚打、感知摩擦力与碰撞，才能孕育出心智；</summary>
-  </entry>
-  <entry>
-    <title>Agent 输出不可靠，可能才是律师的真正红利</title>
-    <link rel="alternate" type="text/html" href="https://chenshi.ai/articles/2026-11-02-Agent-输出不可靠-可能才是律师的真正红利/"/>
-    <id>https://chenshi.ai/articles/2026-11-02-Agent-输出不可靠-可能才是律师的真正红利/</id>
-    <published>2026-11-02T00:00:00+08:00</published>
-    <updated>2026-11-02T00:00:00+08:00</updated>
-    <category term="AI+法律"/>
-    <summary>最近跟几位同行交流，或者在群里看大家讨论大模型，聊来聊去，大家最纠结的痛点其实都差不多。最集中的吐槽往往就一句话：这玩意儿给的结论太不可靠了。这种担忧绝不是凭空臆想。法律数据学者DamienCharlotin专门建立了一个追踪全球司法裁判中AI幻觉案例的数据库（AIHallucinationCase</summary>
   </entry>
 </feed>
