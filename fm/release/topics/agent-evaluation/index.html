@@ -25,13 +25,31 @@
       <div>
         <p class="topic-category">技术</p>
         <h1>Agent 评估</h1>
-        <p class="topic-aliases"><span>又名</span> Agent evals · 智能体评估</p><p class="topic-dek">把衡量对象、复现环境和判分规则拆开读。法律场景适合逐项检查任务要求，生产场景要比较线上轨迹与离线题；成绩只对应各自的测量口径。</p>
+        <p class="topic-aliases"><span>又名</span> Agent evals · 智能体评估</p><p class="topic-dek">把衡量对象、复现环境和判分规则拆开读。法律场景适合逐项检查任务要求，生产场景要比较线上轨迹与离线题；成绩只对应各自的测量口径。 新增 Claude Code 多 Agent 上下文与时延、客户独立考卷、Kradle 动态环境中的权重选择及 Warp 分级审核经验。分别辨认测试目标、环境、成本、结果与证据等级。</p>
       </div>
-      <dl class="topic-metrics"><div><dt>节目收录</dt><dd>13<span>集</span></dd></div><div><dt>讨论点</dt><dd>13<span>条</span></dd></div><div><dt>已刊简报</dt><dd>8<span>条</span></dd></div></dl>
+      <dl class="topic-metrics"><div><dt>节目收录</dt><dd>16<span>集</span></dd></div><div><dt>讨论点</dt><dd>18<span>条</span></dd></div><div><dt>已刊简报</dt><dd>13<span>条</span></dd></div></dl>
     </header>
     <nav class="topic-jumps" aria-label="跳到本页章节"><a href="#transcripts">核对过文字稿 <span aria-hidden="true">↓</span></a><a href="#outlines">节目方提纲 <span aria-hidden="true">↓</span></a><a href="#topic-materials">已刊简报 <span aria-hidden="true">↓</span></a><a href="#related">相关专题 <span aria-hidden="true">↓</span></a></nav>
     <div class="topic-content has-rail">
-      <div class="topic-reading"><section class="topic-section" aria-labelledby="transcripts"><div class="section-heading"><h2 id="transcripts">核对过文字稿</h2><span>10 集</span></div><p class="section-intro">核对节目方文字稿后整理的相关段落。</p><article class="topic-entry" id="episode-next-013" aria-labelledby="title-next-013">
+      <div class="topic-reading"><section class="topic-section" aria-labelledby="transcripts"><div class="section-heading"><h2 id="transcripts">核对过文字稿</h2><span>13 集</span></div><p class="section-intro">核对节目方文字稿后整理的相关段落。</p><article class="topic-entry" id="episode-20261223-cog1" aria-labelledby="title-20261223-cog1">
+  <div class="entry-meta"><span class="entry-series">The Cognitive Revolution</span><time datetime="2026-12-22">2026-12-22</time>
+    <span class="source-kind source-kind--transcript">官方文字稿</span></div>
+  <h3 id="title-20261223-cog1">From Cage to Kradle: Multi-Agent Real-Time Evals &amp; Raising Independent AIs w/ Kemal El Moujahid</h3>
+  <ul class="topic-notes"><li><div class="note-heading"><h4>让程序先反应，模型再判断：实时 Agent 的两层决策</h4><span class="timecode">24:07–28:01</span></div><p>Kradle 的 Minecraft 测试把关键游戏状态整理成文本，并让模型生成本地执行代码。Kemal El Moujahid 解释，有些模型把快速、确定的反应交给本地代码，需要改变策略时才唤醒模型；其他玩家会改变环境，一次写好全局计划并不保证成功。此为特定游戏环境与 harness 下的观察。</p></li><li><div class="note-heading"><h4>一张榜单的分数，其实透露了评测者重视什么</h4><span class="timecode">52:47–57:27</span></div><p>KradleBench 将协作、经济与冲突各设30%，逻辑和创意各设5%。Kemal El Moujahid 解释，设计者更想测量动态环境里预测别的智能体行为的能力，所以多智能体部分占九成。这是基准设计的价值选择，不等于普遍的智能权重。</p></li></ul>
+  <div class="entry-links"><a href="https://www.cognitiverevolution.ai/from-cage-to-kradle-multi-agent-real-time-evals-raising-independent-ais-w-kemal-el-moujahid/">原节目与文字稿 <span aria-hidden="true">↗</span></a></div>
+</article><article class="topic-entry" id="episode-20261223-lex" aria-labelledby="title-20261223-lex">
+  <div class="entry-meta"><span class="entry-series">Lex Fridman Podcast</span><time datetime="2026-12-21">2026-12-21</time>
+    <span class="source-kind source-kind--transcript">官方文字稿</span></div>
+  <h3 id="title-20261223-lex">#507 – Anthropic, Claude, Claude Code, AI Agents &amp; the Future of Programming</h3>
+  <ul class="topic-notes"><li><div class="note-heading"><h4>多智能体先解决的是时间，不一定是智力</h4><span class="timecode">00:58:47–01:03:40</span></div><p>Boris Cherny 区分一行代码和可拆分的旧语言迁移：前者多开 Agent 很可能只是增加开销；后者可以并行减少工期。Katelyn Lesse 补充，跨领域复杂任务还有独立上下文的收益，不同 Agent 能分别承载专业知识。两人均提醒不能用数量替代任务设计。</p></li><li><div class="note-heading"><h4>模型厂商为什么要让客户跑自己的考卷</h4><span class="timecode">01:29:25–01:30:31</span></div><p>Katelyn Lesse 说，Anthropic 在发布模型前还会让部分 API 客户用自己的评测集试跑。法律等具体行业的评测积累很难由模型厂商全部重建；内部指标与客户真实任务共同提供发布反馈。这是她介绍的厂商流程，不是独立准确率证明。</p></li></ul>
+  <div class="entry-links"><a href="https://lexfridman.com/boris-cherny-katelyn-lesse/">原节目 <span aria-hidden="true">↗</span></a><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/">官方文字稿 <span aria-hidden="true">↗</span></a></div>
+</article><article class="topic-entry" id="episode-20261223-cog2" aria-labelledby="title-20261223-cog2">
+  <div class="entry-meta"><span class="entry-series">The Cognitive Revolution</span><time datetime="2026-12-19">2026-12-19</time>
+    <span class="source-kind source-kind--transcript">官方文字稿</span></div>
+  <h3 id="title-20261223-cog2">AI:AM: The Network Will Know You: Agent Frontiers, 6.3&#x27;s Taste, Anthropic PR, Glass–Steagall for AI?</h3>
+  <ul class="topic-notes"><li><div class="note-heading"><h4>审核不该平均用力：让变化的风险决定谁来把关</h4><span class="timecode">33:54–36:42</span></div><p>Warp CEO Zach Lloyd 说，其内部软件工厂由独立 Agent 按评分规则检查改动是否触及敏感代码、带来企业风险，或仅是界面调整；安全改动才尝试自动合并，并追踪上线后影响。另测每次改动的成本、吞吐及人工干预次数。这是公司自述，不能直接推出法律交付可无人审批。</p></li></ul>
+  <div class="entry-links"><a href="https://www.cognitiverevolution.ai/ai-am-the-network-will-know-you-agent-frontiers-6-3-s-taste-anthropic-pr-glass-steagall-for-ai/">原节目与文字稿 <span aria-hidden="true">↗</span></a></div>
+</article><article class="topic-entry" id="episode-next-013" aria-labelledby="title-next-013">
   <div class="entry-meta"><span class="entry-series">Next Token｜词元之外</span><time datetime="2026-12-07">2026-12-07</time>
     <span class="source-kind source-kind--transcript">官方文字稿</span></div>
   <h3 id="title-next-013">#013 平台向 Agent 要增量，硬件靠 AI 补生态，再聊 Instinct</h3>
@@ -109,7 +127,37 @@
   <h3 id="title-ul-97">Ep 97 Diogo Almeida 谈 Jev 与决策模型</h3>
   <ul class="topic-notes"><li><div class="note-heading"><h4>自动化为什么卡在可靠性上</h4></div><p>节目说明从已经会做但仍难以稳定交给系统的任务切入，由 Jev 创建者解释他为何把易预测、可靠的决策作为目标。</p></li></ul>
   <div class="entry-links"><a href="https://unsupervised-learning.simplecast.com/episodes/ep-97-jev-creator-on-decision-models-benchmark-fatigue-why-the-labs-missed-it-lw9nHzNX">原节目 <span aria-hidden="true">↗</span></a><a href="https://podcasts.apple.com/br/podcast/ep-97-jev-creator-on-decision-models-benchmark-fatigue/id1672188924?i=1000800048467">节目方提纲 <span aria-hidden="true">↗</span></a></div>
-</article></section><section class="topic-section" aria-labelledby="topic-materials"><div class="section-heading"><h2 id="topic-materials">已刊简报</h2><span>8 条</span></div><article class="topic-entry topic-brief">
+</article></section><section class="topic-section" aria-labelledby="topic-materials"><div class="section-heading"><h2 id="topic-materials">已刊简报</h2><span>13 条</span></div><article class="topic-entry topic-brief">
+  <div class="entry-meta"><span class="entry-series">Lex Fridman Podcast · #507</span>
+    <span>第 006 期：从会用 AI 到会定义结果</span></div>
+  <h3><a href="../../issues/2026-12-23/index.html#card-agent-latency">多智能体先解决的是时间，不一定是智力 <span aria-hidden="true">↗</span></a></h3>
+  <p class="entry-summary">Boris Cherny 区分一行代码和可拆分的旧语言迁移：前者多开 Agent 很可能只是增加开销；后者可以并行减少工期。Katelyn Lesse 补充，跨领域复杂任务还有独立上下文的收益，不同 Agent 能分别承载专业知识。两人均提醒不能用数量替代任务设计。</p>
+  <p class="entry-proof">节目方文字稿，核对相关段落。 00:58:47–01:03:40</p>
+</article><article class="topic-entry topic-brief">
+  <div class="entry-meta"><span class="entry-series">Lex Fridman Podcast · #507</span>
+    <span>第 006 期：从会用 AI 到会定义结果</span></div>
+  <h3><a href="../../issues/2026-12-23/index.html#card-customer-evals">模型厂商为什么要让客户跑自己的考卷 <span aria-hidden="true">↗</span></a></h3>
+  <p class="entry-summary">Katelyn Lesse 说，Anthropic 在发布模型前还会让部分 API 客户用自己的评测集试跑。法律等具体行业的评测积累很难由模型厂商全部重建；内部指标与客户真实任务共同提供发布反馈。这是她介绍的厂商流程，不是独立准确率证明。</p>
+  <p class="entry-proof">节目方文字稿，核对相关段落。 01:29:25–01:30:31</p>
+</article><article class="topic-entry topic-brief">
+  <div class="entry-meta"><span class="entry-series">The Cognitive Revolution</span>
+    <span>第 006 期：从会用 AI 到会定义结果</span></div>
+  <h3><a href="../../issues/2026-12-23/index.html#card-kradle-loop">让程序先反应，模型再判断：实时 Agent 的两层决策 <span aria-hidden="true">↗</span></a></h3>
+  <p class="entry-summary">Kradle 的 Minecraft 测试把关键游戏状态整理成文本，并让模型生成本地执行代码。Kemal El Moujahid 解释，有些模型把快速、确定的反应交给本地代码，需要改变策略时才唤醒模型；其他玩家会改变环境，一次写好全局计划并不保证成功。此为特定游戏环境与 harness 下的观察。</p>
+  <p class="entry-proof">节目方文字稿，核对相关段落。 24:07–28:01</p>
+</article><article class="topic-entry topic-brief">
+  <div class="entry-meta"><span class="entry-series">The Cognitive Revolution</span>
+    <span>第 006 期：从会用 AI 到会定义结果</span></div>
+  <h3><a href="../../issues/2026-12-23/index.html#card-kradle-weights">一张榜单的分数，其实透露了评测者重视什么 <span aria-hidden="true">↗</span></a></h3>
+  <p class="entry-summary">KradleBench 将协作、经济与冲突各设30%，逻辑和创意各设5%。Kemal El Moujahid 解释，设计者更想测量动态环境里预测别的智能体行为的能力，所以多智能体部分占九成。这是基准设计的价值选择，不等于普遍的智能权重。</p>
+  <p class="entry-proof">节目方文字稿，核对相关段落。 52:47–57:27</p>
+</article><article class="topic-entry topic-brief">
+  <div class="entry-meta"><span class="entry-series">The Cognitive Revolution</span>
+    <span>第 006 期：从会用 AI 到会定义结果</span></div>
+  <h3><a href="../../issues/2026-12-23/index.html#card-risk-gate">审核不该平均用力：让变化的风险决定谁来把关 <span aria-hidden="true">↗</span></a></h3>
+  <p class="entry-summary">Warp CEO Zach Lloyd 说，其内部软件工厂由独立 Agent 按评分规则检查改动是否触及敏感代码、带来企业风险，或仅是界面调整；安全改动才尝试自动合并，并追踪上线后影响。另测每次改动的成本、吞吐及人工干预次数。这是公司自述，不能直接推出法律交付可无人审批。</p>
+  <p class="entry-proof">节目方文字稿，核对相关段落。 33:54–36:42</p>
+</article><article class="topic-entry topic-brief">
   <div class="entry-meta"><span class="entry-series">Next Token · #013</span>
     <span>第 004 期：能把事情做完，还得知道凭什么</span></div>
   <h3><a href="../../issues/2026-12-09/index.html#card-three-agent-roles">同一个任务，规划、执行和核验不必同模 <span aria-hidden="true">↗</span></a></h3>
@@ -158,7 +206,7 @@
   <p class="entry-summary">徐文浩用自己这一年的写代码体验说，AI 让生成量突然增加，但工作并没有同步变轻：能做出来的东西太多，自己来不及验收。节目把这种体验与人要不要把琐事交出去放在一起讨论，不是说所有人工验收都应取消。</p>
   <p class="entry-proof">节目方公开节目说明 · 未将提纲当作逐字稿</p>
 </article></section></div>
-      <aside class="topic-rail"><section class="rail-related"><h2 id="related">相关专题</h2><ul class="rail-links"><li><a href="../harvey/">Harvey<span aria-hidden="true">→</span></a></li><li><a href="../trajectory/">Trajectory<span aria-hidden="true">→</span></a></li><li><a href="../continual-learning/">持续学习<span aria-hidden="true">→</span></a></li><li><a href="../replayable-task-environments/">任务复现环境<span aria-hidden="true">→</span></a></li><li><a href="../independent-review/">独立复核<span aria-hidden="true">→</span></a></li></ul></section><nav class="rail-episodes" aria-labelledby="episode-navigation"><h2 id="episode-navigation">本页节目</h2><ul class="rail-links"><li><a href="#episode-next-013">#013 平台向 Agent 要增量，硬件靠 AI 补生态，再聊 Instinct</a></li><li><a href="#episode-next-012">#012 黎曼猜想与文明升维；从 MAGI 到字节小豆，中国 AI 的供应链优势</a></li><li><a href="#episode-cr-fabian">1M+ Projects a Week, $600M ARR: Lovable CTO Fabian Hedin on Empowering Everyone to Shape the World</a></li><li><a href="#episode-next-011">#011 Gemini 4 实测、模型评估与会话恢复</a></li><li><a href="#episode-cog-enigma">Nathan Labenz 的企业 AI 演讲</a></li><li><a href="#episode-cog-gpu-market">AI:AM：算力交付与后训练评估</a></li><li><a href="#episode-ronak-training">Ronak Malde 谈 Trajectory 的持续学习实践</a></li><li><a href="#episode-cog-arena">AI:AM：Arena 里的真实任务与模型比较</a></li><li><a href="#episode-harvey-playbook">Gabe Pereyra 谈 Harvey 如何构建自己的 AI 能力</a></li><li><a href="#episode-arjun-workshop">Arjun Karanam 谈 Agent 如何从真实使用中学习</a></li><li><a href="#episode-crossing-kimi">年终复盘③ 用 Kimi 加速 Kimi｜对话赵晨阳</a></li><li><a href="#episode-late-187">#187 刘松铭谈 LiberAI 和物理 AI</a></li><li><a href="#episode-ul-97">Ep 97 Diogo Almeida 谈 Jev 与决策模型</a></li></ul></nav><section class="rail-scope"><h2>收录范围</h2><p>本页列出已收录的节目与讨论。标为官方文字稿的条目已核对相关段落，其中部分使用节目方自动转写；标为节目方提纲的条目提供回听线索。未完成的历史节目将继续补查。</p></section></aside>
+      <aside class="topic-rail"><section class="rail-related"><h2 id="related">相关专题</h2><ul class="rail-links"><li><a href="../harvey/">Harvey<span aria-hidden="true">→</span></a></li><li><a href="../trajectory/">Trajectory<span aria-hidden="true">→</span></a></li><li><a href="../continual-learning/">持续学习<span aria-hidden="true">→</span></a></li><li><a href="../replayable-task-environments/">任务复现环境<span aria-hidden="true">→</span></a></li><li><a href="../independent-review/">独立复核<span aria-hidden="true">→</span></a></li></ul></section><nav class="rail-episodes" aria-labelledby="episode-navigation"><h2 id="episode-navigation">本页节目</h2><ul class="rail-links"><li><a href="#episode-20261223-cog1">From Cage to Kradle: Multi-Agent Real-Time Evals &amp; Raising Independent AIs w/ Kemal El Moujahid</a></li><li><a href="#episode-20261223-lex">#507 – Anthropic, Claude, Claude Code, AI Agents &amp; the Future of Programming</a></li><li><a href="#episode-20261223-cog2">AI:AM: The Network Will Know You: Agent Frontiers, 6.3&#x27;s Taste, Anthropic PR, Glass–Steagall for AI?</a></li><li><a href="#episode-next-013">#013 平台向 Agent 要增量，硬件靠 AI 补生态，再聊 Instinct</a></li><li><a href="#episode-next-012">#012 黎曼猜想与文明升维；从 MAGI 到字节小豆，中国 AI 的供应链优势</a></li><li><a href="#episode-cr-fabian">1M+ Projects a Week, $600M ARR: Lovable CTO Fabian Hedin on Empowering Everyone to Shape the World</a></li><li><a href="#episode-next-011">#011 Gemini 4 实测、模型评估与会话恢复</a></li><li><a href="#episode-cog-enigma">Nathan Labenz 的企业 AI 演讲</a></li><li><a href="#episode-cog-gpu-market">AI:AM：算力交付与后训练评估</a></li><li><a href="#episode-ronak-training">Ronak Malde 谈 Trajectory 的持续学习实践</a></li><li><a href="#episode-cog-arena">AI:AM：Arena 里的真实任务与模型比较</a></li><li><a href="#episode-harvey-playbook">Gabe Pereyra 谈 Harvey 如何构建自己的 AI 能力</a></li><li><a href="#episode-arjun-workshop">Arjun Karanam 谈 Agent 如何从真实使用中学习</a></li><li><a href="#episode-crossing-kimi">年终复盘③ 用 Kimi 加速 Kimi｜对话赵晨阳</a></li><li><a href="#episode-late-187">#187 刘松铭谈 LiberAI 和物理 AI</a></li><li><a href="#episode-ul-97">Ep 97 Diogo Almeida 谈 Jev 与决策模型</a></li></ul></nav><section class="rail-scope"><h2>收录范围</h2><p>本页列出已收录的节目与讨论。标为官方文字稿的条目已核对相关段落，其中部分使用节目方自动转写；标为节目方提纲的条目提供回听线索。未完成的历史节目将继续补查。</p></section></aside>
     </div>
   </main>
   <footer class="topic-footer wrap">
