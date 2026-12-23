@@ -1,3 +1,4 @@
+import { winterDrift } from './drift.js';
 import { playground } from './balls.js';
 const clamp = (x,a,b) => Math.min(b,Math.max(a,x));
 const random = Math.random;
@@ -78,6 +79,17 @@ export function start() {
   const ctrl = new AbortController();
   const on = (el,event,fn) => el.addEventListener(event,fn,{signal:ctrl.signal,passive:true});
   const plane = document.querySelector('.travelling-plane');
+  const sleigh=new Image();
+  sleigh.alt='';
+  sleigh.src=new URL('./sleigh.svg',import.meta.url).href;
+  const original=plane?.querySelector('img');
+  if(original) {
+    sleigh.style.cssText='position:absolute;left:0;top:15%;width:100%;height:auto;transform-origin:center';
+    on(sleigh,'load',()=>{
+      original.style.visibility='hidden';
+      plane.append(sleigh);
+    });
+  }
   const video = document.querySelector('#speak video, #speak iframe');
   const titles='.hero__wordmark a,.about__title,.writing__title,.speak__title,.build__title,.contact__title a,#gallery-heading span[lang]';
   const frames='.blueprint,.build__terminal,.feat__frame,.wpost__thumb,.project-art,.speak__stage,.speak__pick-thumb';
@@ -90,6 +102,9 @@ export function start() {
     observer.observe(el);
   }
   const bank={foot:true,x:0,el:canvas,active:true};
+  const dust=[];
+  const drift=winterDrift(bank,on,dust);
+
   const visible = new Set([bank]);
   const observer = new IntersectionObserver(entries=>{
     for(const entry of entries) {
@@ -115,13 +130,13 @@ export function start() {
   if(list) articles.observe(list,{childList:true,subtree:true});
   let w,h,mobile,flakes,frame,last=0,slow=0;
   const mouse={x:-500,y:-500,v:0};
-  const dust=[];
   const game=playground(canvas,c,mouse,dust,ctrl.signal);
   function flake(initial) {
     const z=random();
     return {x:random()*w,y:initial?random()*h:-6,r:.75+z*z*2.45,speed:15+z*48,phase:random()*7,v:0};
   }
   function resize() {
+    const old=bank.base, oldHeight=h;
     w=canvas.clientWidth; h=canvas.clientHeight;
     mobile=w<720 || matchMedia('(pointer:coarse)').matches;
     const scale=Math.min(devicePixelRatio,mobile?1.3:1.6);
@@ -130,6 +145,9 @@ export function start() {
     flakes=Array.from({length:mobile?48:clamp(Math.round(w*h/7100),100,180)},()=>flake(true));
     game.reset();
     Object.assign(bank,{width:w,y:h,base:new Float32Array(w),limit:mobile?15:Math.min(52,h*.058)});
+
+    drift.reset();
+    if(old) for(let i=0;i<w;i++) bank.base[i]=old[Math.floor(i*old.length/w)]*h/oldHeight;
     bank.depth=initialSnow(bank);
     bank.target=bank.depth.map((v,i)=>Math.min(bank.limit,v*.8+bank.limit*(.28+.13*Math.sin(i/87))));
     for(const s of surfaces) s.width=0;
@@ -143,10 +161,11 @@ export function start() {
     if(s.portrait && s.el.closest('.is-particle-ready:not(.is-base-visible)')) return false;
     if(s.range && s.range.getClientRects().length>1) return false;
     const b=(s.range || s.el).getBoundingClientRect();
+    s.bottom=b.bottom;
     s.x=b.left;
     s.y=b.top;
     const n=Math.round(b.width);
-    if(n<2 || !b.height || s.y>h+90 || s.y+b.height<0) return false;
+    if(n<2 || !b.height || s.y>h+90 || s.bottom<0) return false;
     if(n!==s.width) {
       s.width=n;
       const height=Math.round(b.height);
@@ -167,32 +186,42 @@ export function start() {
     // Smooth adjacent columns, but never bridge separate letter contours.
     for(let i=0;i<n;i++){
       if(!Number.isFinite(b[i])) continue;
-      const left=Math.abs(b[i]-b[i-1])<4;
-      const right=Math.abs(b[i]-b[i+1])<4;
+      const left=s.foot ? i>0 : Math.abs(b[i]-b[i-1])<4;
+      const right=s.foot ? i<n-1 : Math.abs(b[i]-b[i+1])<4;
       const slope=(left?d[i-1]-d[i]:0)+(right?d[i+1]-d[i]:0);
       const target=s.foot?s.target[i]:limit*(.68+.12*Math.cos(i/28));
-      const refill=(target-d[i])*(d[i]>target ? .038 : .115);
+      const refill=(!s.exposed?.[i] && d[i]<target) ? 0 : (target-d[i])*(d[i]>target ? .038 : .115);
       d[i]=Math.max(0,d[i]+dt*(slope*7+refill));
-      if(!left) c.moveTo(i,b[i]);
+      if(s.foot) d[i]=Math.min(d[i],Math.max(0,h/3+b[i]-3));
+      if(!left) c.moveTo(i,s.foot?1:b[i]);
       c.lineTo(i,b[i]-d[i]);
       if(!right) {
+        if(s.foot) { c.lineTo(n,b[i]-d[i]);c.lineTo(n,1);c.closePath();continue; }
         c.lineTo(i,b[i]+1);
         for(let j=i-1;j>=0 && Math.abs(b[j]-b[j+1])<4;j--) c.lineTo(j,b[j]+1);
         c.closePath();
       }
     }
     if(s.foot) {
-      const gradient=c.createLinearGradient(0,-limit,0,0);
+      let peak=limit;
+      for(let j=0;j<n;j+=6) peak=Math.max(peak,d[j]-b[j]);
+      const gradient=c.createLinearGradient(0,-peak,0,0);
       gradient.addColorStop(0,'#fff');
-      gradient.addColorStop(.68,'#f4f8fb');
-      gradient.addColorStop(1,'#dce6ed');
+      gradient.addColorStop(.72,'#fdfefe');
+      gradient.addColorStop(1,'#f2f6f9');
       c.fillStyle=gradient;
     } else c.fillStyle='#fcfeff';
     c.shadowColor='#485d7670'; c.shadowBlur=3; c.shadowOffsetY=2;
     c.fill();
     c.shadowBlur=c.shadowOffsetY=0;
     c.strokeStyle='#8ba5b969'; c.lineWidth=.8; c.stroke();
-
+    if(s.foot) {
+      c.clip();
+      c.beginPath();
+      for(let i=0;i<n;i+=2) c.lineTo(i,b[i]-d[i]);
+      c.shadowBlur=12;c.shadowOffsetY=9;c.shadowColor='rgba(92,121,149,.17)';
+      c.strokeStyle='#fff';c.lineWidth=5;c.stroke();
+    }
     c.restore();
   }
   function dot(x,y,r,color) {
@@ -206,6 +235,24 @@ export function start() {
       if(distance>=-2 && distance<s.depth[i]+(s.foot ? 12 : 5)) return {s,i};
     }
   }
+  // A first tap on buried content should clear snow without following a hidden link.
+  let clearing=false;
+  window.addEventListener('pointerdown',e=>{
+    const i=Math.floor(e.clientX);
+    clearing=drift.covered(e.clientX,e.clientY) &&
+      !e.target.closest('#winter-toggle,#winter-help');
+    if(clearing) {
+      drift.wake();
+      if(mobile) drift.brush(e.clientX,e.clientY,true);
+      else if(e.button===0) game.grab(e,{s:bank,i});
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  },{capture:true,signal:ctrl.signal});
+  window.addEventListener('click',e=>{
+    if(clearing && e.detail) {e.preventDefault();e.stopImmediatePropagation();}
+    clearing=false;
+  },{capture:true,signal:ctrl.signal});
   window.addEventListener('selectstart',e=>{if(game.dragging)e.preventDefault();},{signal:ctrl.signal});
   on(window,'pointerdown',e=>{
     if(e.button!==0 || e.target.closest('button,input,video,textarea,nav,#winter-help')) return;
@@ -224,6 +271,9 @@ export function start() {
     }
   }
   on(window,'pointermove',e=>{
+    if(!game.dragging && !e.buttons && !game.pick(e.clientX,e.clientY+scrollY) && !e.target.closest('#winter-toggle,#winter-help'))
+      drift.brush(e.clientX,e.clientY,e.pointerType==='touch');
+    if(e.pointerType==="touch" && e.buttons) drift.brush(e.clientX,e.clientY,true);
     if(mobile) return;
     mouse.v=clamp((e.clientX-mouse.x)*8,-170,170);
     mouse.x=e.clientX; mouse.y=e.clientY;
@@ -245,9 +295,18 @@ export function start() {
     const dt=Math.min(.05,elapsed/1000);
     last=time;
     c.clearRect(0,0,w,h);
-    if(document.fullscreenElement || document.body.classList.contains('fb-active')) return;
+    if(document.fullscreenElement || document.body.classList.contains('fb-active')) {drift.wake();return;}
     const active=[...visible].filter(s=>(s.active=measure(s)));
+    drift.update(active,game.dragging || (video?.tagName==='VIDEO' && !video.paused) ||
+      (video?.tagName==='IFRAME' && video===document.activeElement));
     const p=plane?.getBoundingClientRect();
+    if(sleigh.isConnected) {
+      const angle=parseFloat(plane.style.transform.split('rotate(')[1])||0;
+      const rad=angle*Math.PI/180;
+      const side=Math.cos(rad)<0?-1:1;
+      const tilt=Math.sin(rad)*side*10;
+      sleigh.style.transform='rotate('+(tilt-angle)+'deg) scaleX('+side+')';
+    }
     mouse.v*=Math.exp(-dt*6);
     for(const f of flakes) {
       const dx=f.x-mouse.x,dy=f.y-mouse.y;
@@ -258,12 +317,13 @@ export function start() {
       f.x+=(f.v+12*Math.sin(time*.00048)+10*Math.sin(time*.0014+f.phase))*dt;
       const prev=f.y;
       f.y+=f.speed*dt;
+      if(drift.blocked(f.x,prev)) {Object.assign(f,flake(false));continue;}
       for(const s of active) {
         const i=Math.floor(f.x-s.x);
         const top=s.y+s.base[i]-s.depth[i];
         if(prev<=top && f.y>=top) {
           for(let j=Math.max(0,i-7);j<=Math.min(s.width-1,i+7);j++)
-            if(s.depth[j]<s.limit) s.depth[j]=Math.min(s.limit,s.depth[j]+(1-Math.abs(i-j)/8)*f.r*2);
+            if(s.exposed?.[j] && s.depth[j]<s.limit) s.depth[j]=Math.min(s.limit,s.depth[j]+(1-Math.abs(i-j)/8)*f.r*2);
           f.y=h+8; break;
         }
       }
@@ -272,17 +332,21 @@ export function start() {
       dot(f.x,f.y,f.r,'#ffffffec');
     }
     for(const s of active) if(!s.foot) pile(s,dt);
-    pile(bank,dt);
-    game.update(active,dt);
-    for(let i=dust.length-1;i>=0;i--) {
-      const a=dust[i]; a.t+=dt;
-      dot(a.x+a.v*a.t,a.y-75*a.t+195*a.t*a.t,1.4,'#cedde7');
-      if(a.t>.42) dust.splice(i,1);
-    }
+
     if(video) {
       const b=video.getBoundingClientRect();
       c.clearRect(b.x,b.y,b.width,b.height);
     }
+    pile(bank,dt);
+    game.update(active,dt);
+    for(let i=dust.length-1;i>=0;i--) {
+      const a=dust[i]; a.t+=dt;
+      const x=a.x+clamp(a.v,-175,175)*a.t,y=a.y-(a.jump||75)*a.t+380*a.t*a.t;
+      dot(x,y+.65,(a.r||1.4)+.35,'#9aafc57a');
+      dot(x,y,a.r||1.4,'#fff');
+      if(a.t>.42) dust.splice(i,1);
+    }
+
   }
   function resume() {
     cancelAnimationFrame(frame);
@@ -290,5 +354,8 @@ export function start() {
   }
   on(document,'visibilitychange',resume);
   resume();
-  return ()=>{ctrl.abort();observer.disconnect();articles.disconnect();cancelAnimationFrame(frame);margin.remove();canvas.remove();};
+  return ()=>{ctrl.abort();
+    sleigh.remove();
+    if(original) original.style.removeProperty('visibility');
+    observer.disconnect();articles.disconnect();cancelAnimationFrame(frame);margin.remove();canvas.remove();};
 }

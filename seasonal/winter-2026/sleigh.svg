@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148">
+<defs>
+ <linearGradient id="red" x2=".3" y2="1"><stop stop-color="#e75034"/><stop offset="1" stop-color="#932617"/></linearGradient>
+ <linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#c4874e"/><stop offset="1" stop-color="#79432c"/></linearGradient>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<!-- reins -->
+<path d="M113 74Q177 134 260 65M114 77Q173 147 262 68" fill="none" stroke="#744728" stroke-width="2.6"/>
+<!-- parcels -->
+<path fill="#ab7340" d="M19 90Q2 71 39 57L30 42L52 48L61 43L55 60Q88 81 61 100Z"/>
+<path d="M40 59l15-4" stroke="#832b1a" stroke-width="5"/>
+<g transform="rotate(-14 41 75)"><rect x="18" y="62" width="37" height="31" rx="2" fill="#315951"/><path d="M35 62v31M18 70h37" stroke="#ebc779" stroke-width="5"/></g>
+<!-- Santa -->
+<path fill="url(#red)" d="M47 96Q49 60 78 52L98 60L114 94Z"/>
+<path fill="#fef9ec" d="M72 45Q51 51 67 65Q72 78 94 79Q111 65 101 44Z"/>
+<ellipse fill="#e9ab80" cx="86" cy="45" rx="16" ry="14"/>
+<path fill="#fffdf5" d="M75 49Q88 59 101 47Q112 66 91 74Q73 70 75 49"/>
+<circle cx="94" cy="43" r="2.3" fill="#33251f"/><circle cx="102" cy="49" r="5" fill="#d86a4a"/>
+<path fill="url(#red)" d="M57 36Q72 1 99 35L69 41L66 32Z"/>
+<path d="M69 40Q81 34 100 37" fill="none" stroke="#fffdf6" stroke-width="9"/>
+<circle cx="56" cy="37" r="7" fill="#fff"/>
+<path d="M74 73Q87 87 110 72" fill="none" stroke="#c53723" stroke-width="17"/>
+<path d="M106 67l5 12" stroke="#fff" stroke-width="7"/><circle cx="117" cy="69" r="7" fill="#304840"/>
+<!-- lacquered sled -->
+<path d="M49 112l-8 13m76-13-7 13M24 125h112q17 0 19-11q0-7-8-5" stroke="#ac7231" stroke-width="5" fill="none"/>
+<path fill="url(#red)" d="M12 77Q26 70 49 87Q63 99 113 90L141 82Q140 115 110 117H50Q26 116 23 87Z"/>
+<path d="M15 78Q32 76 49 89Q65 101 122 89Q138 85 134 77Q130 71 124 77" stroke="#eab865" stroke-width="5" fill="none"/>
+<path d="M49 110h60" stroke="#e1a84b" stroke-width="3"/>
+<!-- reindeer -->
+<path d="M217 73l-20 25-28 3m77-29 16 23 24-8" fill="none" stroke="#69412e" stroke-width="9"/>
+<path d="M215 69q-18-23-24-13l15 17" fill="#fff7dc"/>
+<path d="M204 73Q201 50 236 57Q256 60 268 31L287 48Q273 92 243 85Q211 94 204 73" fill="url(#fur)"/>
+<path d="M218 76l-23 5-17 10m76-18 28-1 12 12" stroke="#a36337" stroke-width="10" fill="none"/>
+<path d="M175 91l-5 3m-2 7-6 1m133-17 5 3m-13-1 5-4" stroke="#362a23" stroke-width="7"/>
+<path d="M275 36Q252 27 248 10m13 18-20-4m27 9-2-17m14 22 1-27m0 13 10-9" stroke="#563829" stroke-width="5" fill="none"/>
+<path fill="#915632" d="M273 46Q252 43 254 32L273 37Q290 23 297 40L310 43Q314 62 288 55L278 57Z"/>
+<circle cx="290" cy="41" r="3" fill="#241b19"/><circle cx="309" cy="43" r="6" fill="#d13322"/>
+<path d="M259 51l18 10" stroke="#ad2c20" stroke-width="7"/>
+<circle cx="270" cy="65" r="5" fill="#f2bf54"/>
+<path d="M230 68l.1 0m-10 2h.1m5-6h.1" stroke="#edc490" stroke-width="3"/>
+</g></svg>

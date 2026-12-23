@@ -81,8 +81,9 @@ export function playground(canvas,c,mouse,dust,signal) {
         b.vx=dir*impact*(1-1.7*(1-ratio));held=null;return;
       }
       const i=Math.floor(nx-b.s.x);
-      b.r=Math.min(23,Math.sqrt(b.r*b.r+b.s.depth[i]*.18*Math.abs(nx-b.x)));
-      b.s.depth[i]*=.24;
+      const collected=b.s.depth[i]*.76*Math.abs(nx-b.x);
+      b.r=Math.sqrt(b.r*b.r+collected*.24);
+      b.s.depth[i]-=collected;
       b.angle+=(nx-b.x)/b.r;
       b.x=nx;b.y=floor-b.r;
     }
