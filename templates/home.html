@@ -1023,5 +1023,13 @@ AI 产品矩阵：内容类型 E 关系网络 + D 数据对比。沿用产品区
 <script src="js/hero-portrait.js"></script>
 <script src="js/paper-plane.js?v=20261026-fold"></script>
 <script src="/js/foldbook-entry.js?v=20261029-nav" defer></script>
+<!-- WINTER-2026:START 首页季节互动，Canvas 2D 独立覆盖层 -->
+<script type="module">
+  const end = Date.parse('2027-03-01T00:00:00+08:00');
+  if (Date.now() >= Date.parse('2026-12-23T00:00:00+08:00') && Date.now() < end) {
+    import('/seasonal/winter-2026/winter.js').then(m => m.mount(end)).catch(console.warn);
+  }
+</script>
+<!-- WINTER-2026:END -->
 </body>
 </html>
