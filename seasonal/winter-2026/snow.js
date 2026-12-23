@@ -93,12 +93,19 @@ export function start() {
   const video = document.querySelector('#speak video, #speak iframe');
   const titles='.hero__wordmark a,.about__title,.writing__title,.speak__title,.build__title,.contact__title a,#gallery-heading span[lang]';
   const frames='.blueprint,.build__terminal,.feat__frame,.wpost__thumb,.project-art,.speak__stage,.speak__pick-thumb';
+  // Paint resting snow in document space. The compositor scrolls these strips
+  // with the page even between animation frames. Only airborne snow stays fixed.
+  const deposits=document.createElement('div');
+  deposits.id='winter-deposits';
+  deposits.setAttribute('aria-hidden','true');
+  deposits.style.cssText='position:absolute;top:0;left:0;width:100%;height:0;pointer-events:none;z-index:34';
+  document.body.append(deposits);
   const surfaces=[];
   function register(el) {
     const logo=el.matches(titles);
     const range=logo ? document.createRange() : null;
     range?.selectNodeContents(el);
-    surfaces.push({el,range,logo,portrait:el.matches('.portrait__img')});
+    surfaces.push({el,range,logo,reveal:el.closest('[data-reveal]'),portrait:el.matches('.portrait__img')});
     observer.observe(el);
   }
   const bank={foot:true,x:0,el:canvas,active:true};
@@ -110,15 +117,17 @@ export function start() {
     for(const entry of entries) {
       const s = surfaces.find(v=>v.el===entry.target);
       if(!s) continue;
-      if(entry.isIntersecting) visible.add(s); else visible.delete(s);
+      if(entry.isIntersecting) visible.add(s);
+      else {visible.delete(s);s.strip?.remove();s.strip=s.ctx=null;}
     }
-  });
+  },{rootMargin:'350px 0px'});
   document.querySelectorAll([titles,frames,'.portrait__img'].join(',')).forEach(register);
   const list=document.getElementById('writing-list');
   const articles=new MutationObserver(()=>{
     for(const s of [...surfaces]) {
       if(!s.el.isConnected) {
         observer.unobserve(s.el);
+        s.strip?.remove();
         visible.delete(s);
         surfaces.splice(surfaces.indexOf(s),1);
       }
@@ -130,6 +139,26 @@ export function start() {
   if(list) articles.observe(list,{childList:true,subtree:true});
   let w,h,mobile,flakes,frame,last=0,slow=0;
   const mouse={x:-500,y:-500,v:0};
+  let tree=null, loading=false, armed=true, latestCount=0;
+  let preview=['127.0.0.1','localhost'].includes(location.hostname) &&
+    new URLSearchParams(location.search).get('fir')==='1';
+  function celebrate(count,dt){
+    if(preview) count=3;
+    latestCount=count;
+    if(tree?.closed) {tree.destroy();tree=null;}
+    if(count<3) armed=true;
+    if(count>=3 && armed && !tree && !loading){
+      loading=true;
+      import('./fir.js').then(({fir})=>{
+        if(ctrl.signal.aborted || latestCount<3) return;
+        tree=fir(c,bank,dust,plane);
+        preview=false;
+        armed=false;
+      }).catch(console.warn).finally(()=>{loading=false;});
+    }
+    tree?.draw(dt);
+    return tree?.focus;
+  }
   const game=playground(canvas,c,mouse,dust,ctrl.signal);
   function flake(initial) {
     const z=random();
@@ -165,8 +194,10 @@ export function start() {
     s.x=b.left;
     s.y=b.top;
     const n=Math.round(b.width);
-    if(n<2 || !b.height || s.y>h+90 || s.bottom<0) return false;
-    if(n!==s.width) {
+    if(n<2 || !b.height || s.y>h+350 || s.bottom< -350) return false;
+    s.alpha=s.reveal ? getComputedStyle(s.reveal).opacity : '1';
+    if(n!==s.width || s.height!==Math.round(b.height)) {
+      s.height=Math.round(b.height);
       s.width=n;
       const height=Math.round(b.height);
       if(s.logo) s.limit=clamp(height*.15,7,22);
@@ -178,10 +209,31 @@ export function start() {
     }
     return true;
   }
-  function pile(s,dt) {
+  function positionStrip(s,origin) {
+    if(!s.strip) {
+      s.strip=document.createElement('canvas');
+      s.strip.style.cssText='position:absolute;left:0;top:0;display:block;pointer-events:none';
+      s.ctx=s.strip.getContext('2d');
+      deposits.append(s.strip);
+    }
+    const pad=84, width=s.width+12, height=pad+12+(s.logo||s.portrait?s.height:0);
+    const scale=Math.min(devicePixelRatio,1.6);
+    const el=s.strip;
+    if(el.width!==Math.ceil(width*scale) || el.height!==Math.ceil(height*scale)) {
+      el.width=Math.ceil(width*scale);el.height=Math.ceil(height*scale);
+      el.style.width=width+'px';el.style.height=height+'px';
+    }
+    const transform='translate3d('+(s.x-origin.left-6)+'px,'+(s.y-origin.top-pad)+'px,0)';
+    if(s.transform!==transform || !el.style.transform) el.style.transform=s.transform=transform;
+    el.style.opacity=s.alpha;
+    s.ctx.setTransform(el.width/width,0,0,el.height/height,0,0);
+    s.ctx.clearRect(0,0,width,height);
+  }
+  function pile(s,dt,ctx) {
+    const c=ctx;
     const {depth:d,base:b,width:n,limit}=s;
     c.save();
-    c.translate(s.x,s.y);
+    if(s.foot) c.translate(s.x,s.y); else c.translate(6,84);
     c.beginPath();
     // Smooth adjacent columns, but never bridge separate letter contours.
     for(let i=0;i<n;i++){
@@ -240,7 +292,7 @@ export function start() {
   window.addEventListener('pointerdown',e=>{
     const i=Math.floor(e.clientX);
     clearing=drift.covered(e.clientX,e.clientY) &&
-      !e.target.closest('#winter-toggle,#winter-help');
+      !e.target.closest('#winter-toggle,#winter-help,#winter-fir');
     if(clearing) {
       drift.wake();
       if(mobile) drift.brush(e.clientX,e.clientY,true);
@@ -255,6 +307,7 @@ export function start() {
   },{capture:true,signal:ctrl.signal});
   window.addEventListener('selectstart',e=>{if(game.dragging)e.preventDefault();},{signal:ctrl.signal});
   on(window,'pointerdown',e=>{
+    if(e.target.closest("#winter-fir")) return;
     if(e.button!==0 || e.target.closest('button,input,video,textarea,nav,#winter-help')) return;
     const target=hit(e);
     if(mobile) {if(target) sweep(target);return;}
@@ -271,7 +324,7 @@ export function start() {
     }
   }
   on(window,'pointermove',e=>{
-    if(!game.dragging && !e.buttons && !game.pick(e.clientX,e.clientY+scrollY) && !e.target.closest('#winter-toggle,#winter-help'))
+    if(!game.dragging && !e.buttons && !game.pick(e.clientX,e.clientY+scrollY) && !e.target.closest('#winter-toggle,#winter-help,#winter-fir'))
       drift.brush(e.clientX,e.clientY,e.pointerType==='touch');
     if(e.pointerType==="touch" && e.buttons) drift.brush(e.clientX,e.clientY,true);
     if(mobile) return;
@@ -295,8 +348,14 @@ export function start() {
     const dt=Math.min(.05,elapsed/1000);
     last=time;
     c.clearRect(0,0,w,h);
-    if(document.fullscreenElement || document.body.classList.contains('fb-active')) {drift.wake();return;}
-    const active=[...visible].filter(s=>(s.active=measure(s)));
+    const paused=document.fullscreenElement || document.body.classList.contains('fb-active');
+    deposits.hidden=!!paused;
+    if(tree) document.getElementById('winter-fir')?.toggleAttribute('hidden',Boolean(paused));
+    if(paused) {drift.wake();return;}
+    const origin=deposits.getBoundingClientRect();
+    const nearby=[...visible].filter(s=>(s.active=measure(s)));
+    const active=nearby.filter(s=>s.foot || (s.bottom>=0 && s.y<h && +s.alpha>0));
+    for(const s of visible) if(!s.active && s.strip) s.strip.style.opacity='0';
     drift.update(active,game.dragging || (video?.tagName==='VIDEO' && !video.paused) ||
       (video?.tagName==='IFRAME' && video===document.activeElement));
     const p=plane?.getBoundingClientRect();
@@ -317,7 +376,7 @@ export function start() {
       f.x+=(f.v+12*Math.sin(time*.00048)+10*Math.sin(time*.0014+f.phase))*dt;
       const prev=f.y;
       f.y+=f.speed*dt;
-      if(drift.blocked(f.x,prev)) {Object.assign(f,flake(false));continue;}
+      if(tree?.catchFlake(f,prev) || drift.blocked(f.x,prev)) {Object.assign(f,flake(false));continue;}
       for(const s of active) {
         const i=Math.floor(f.x-s.x);
         const top=s.y+s.base[i]-s.depth[i];
@@ -331,14 +390,17 @@ export function start() {
       dot(f.x,f.y+.45,f.r+.45,'#718fa95c');
       dot(f.x,f.y,f.r,'#ffffffec');
     }
-    for(const s of active) if(!s.foot) pile(s,dt);
+    for(const s of nearby) if(!s.foot) {
+      positionStrip(s,origin);
+      pile(s,dt,s.ctx);
+    }
 
     if(video) {
       const b=video.getBoundingClientRect();
       c.clearRect(b.x,b.y,b.width,b.height);
     }
-    pile(bank,dt);
-    game.update(active,dt);
+    pile(bank,dt,c);
+    game.update(active,dt,count=>celebrate(count,dt));
     for(let i=dust.length-1;i>=0;i--) {
       const a=dust[i]; a.t+=dt;
       const x=a.x+clamp(a.v,-175,175)*a.t,y=a.y-(a.jump||75)*a.t+380*a.t*a.t;
@@ -355,7 +417,8 @@ export function start() {
   on(document,'visibilitychange',resume);
   resume();
   return ()=>{ctrl.abort();
+    tree?.destroy();
     sleigh.remove();
     if(original) original.style.removeProperty('visibility');
-    observer.disconnect();articles.disconnect();cancelAnimationFrame(frame);margin.remove();canvas.remove();};
+    observer.disconnect();articles.disconnect();cancelAnimationFrame(frame);deposits.remove();margin.remove();canvas.remove();};
 }

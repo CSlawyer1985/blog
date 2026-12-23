@@ -207,7 +207,7 @@ export function playground(canvas,c,mouse,dust,signal) {
   function dot(x,y,r,color) {
     c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
   }
-  function draw(b,dt) {
+  function draw(b,dt,look) {
     const x=b.x;
     b.bounce=Math.max(0,(b.bounce||0)-dt);
     const y=b.y-scrollY+Math.sin(b.bounce*17)*2;
@@ -221,7 +221,7 @@ export function playground(canvas,c,mouse,dust,signal) {
       if(b.count===1) {
         for(let j=0;j<4;j++) dot(x+Math.cos(b.angle+j*1.7)*r*.6,cy+Math.sin(b.angle+j*1.7)*r*.6,r*.075,'#abc0d69a');
       } else if(i===b.count-1) {
-        const dx=mouse.x-x,dy=mouse.y-cy,k=r/Math.max(60,Math.hypot(dx,dy));
+        const dx=look.x-x,dy=look.y-cy,k=r/Math.max(60,Math.hypot(dx,dy));
         const fx=x+dx*k*.27,fy=cy+dy*k*.22;
         for(const side of [-1,1]) dot(fx+side*r*.32,fy-r*.19,Math.max(1,r*.115),'#302a24');
         c.fillStyle='#cf602e';c.beginPath();c.moveTo(fx,fy);c.lineTo(fx+(dx<0?-1:1)*r*.53,fy+r*.17);c.lineTo(fx,fy+r*.24);c.fill();
@@ -237,14 +237,16 @@ export function playground(canvas,c,mouse,dust,signal) {
     grab,move,release,pick,
     get dragging(){return !!held;},
     reset(){held=null;bodies.length=0;},
-    update(surfaces,dt){
+    update(surfaces,dt,onCount){
       active=surfaces;
       for(const b of bodies) if(b.s?.foot || !b.s) b.y+=scrollY-lastScroll;
       lastScroll=scrollY;
       const steps=Math.ceil(dt*120)||1;
       for(let i=0;i<steps;i++) step(dt/steps);
+      const count=bodies.filter(b=>!b.dead && !b.tip && b.count>=2 && b.s?.el.isConnected).length;
+      const look=onCount(count) || mouse;
       c.save();
-      for(const b of bodies) if(!b.s || active.includes(b.s)) draw(b,dt);
+      for(const b of bodies) if(!b.s || active.includes(b.s)) draw(b,dt,look);
       c.restore();
     }
   };
