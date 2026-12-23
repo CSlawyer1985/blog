@@ -23,7 +23,7 @@ export function playground(canvas,c,mouse,dust,signal) {
       b={x,y:ground(s,x)-6,r:6,vx:0,vy:0,count:1,angle:0,s};
       bodies.push(b);
     }
-    held={b,x,y,start:x,lift:!b.s,previousTime:e.timeStamp,time:e.timeStamp,fast:0,
+    held={b,x,y,start:x,lift:!b.s,time:e.timeStamp,path:[[x,e.clientY,e.timeStamp]],
       part:b.count===1?'ball':y<b.y-offset(b)+head(b)*.72?'head':'body'};
     canvas.setPointerCapture(e.pointerId);
   }
@@ -42,7 +42,7 @@ export function playground(canvas,c,mouse,dust,signal) {
       const piece={bank:b.s?.foot,x,y,r:head(b),vx:0,vy:0,count:1,angle:0,s:null};
       b.count--;
       bodies.push(piece);
-      Object.assign(held,{b:piece,part:'ball',lift:true,x,previousTime:e.timeStamp,time:e.timeStamp});
+      Object.assign(held,{b:piece,part:'ball',lift:true,x,time:e.timeStamp,path:[[x,e.clientY,e.timeStamp]]});
       return;
     }
     const dx=x-held.x;
@@ -52,13 +52,10 @@ export function playground(canvas,c,mouse,dust,signal) {
     held.x=x;
     if(y<held.y-16) held.lift=true;
     if(held.lift) {
-      const velocity=Math.hypot(x-b.x,y-b.y)*1000/Math.max(10,e.timeStamp-held.previousTime);
-      held.fast=velocity>2450 ? held.fast+Math.hypot(x-b.x,y-b.y) : 0;
-      held.previousTime=e.timeStamp;
-      if(held.fast>185) {
-        burst(b);
-        b.dead=true; held=null;return;
-      }
+      // Measure the pointer itself, never the offset from a large ball's centre.
+      const path=held.path;
+      path.push([x,e.clientY,e.timeStamp]);
+      while(path.length>1 && e.timeStamp-path[0][2]>85) path.shift();
       if(b.s) b.bank=!!b.s.foot;
       b.s=null; b.x=x; b.y=y; b.vx=0; b.vy=0;
       return;
@@ -90,7 +87,18 @@ export function playground(canvas,c,mouse,dust,signal) {
   }
   function release(e) {
     if(!held) return;
-    const {b}=held;
+    const {b,path,lift}=held;
+    // A flick must still be moving at release, over several distinct samples.
+    if(lift && e.type==='pointerup' && path.length>=4) {
+      const [x,y,t]=path[0], end=path[path.length-1];
+      const elapsed=e.timeStamp-t;
+      const distance=Math.hypot(end[0]-x,end[1]-y);
+      if(elapsed>=35 && elapsed<=95 && e.timeStamp-end[2]<22 &&
+          distance>220 && distance/elapsed>3.6) {
+        burst(b);
+        b.dead=true;
+      }
+    }
     b.vx=0;
     held=null;
   }
