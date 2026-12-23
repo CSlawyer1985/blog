@@ -28,13 +28,13 @@ export function mount(end) {
     const steps = compact.matches
       ? [en ? 'Tap snow on a heading to brush it away. Use a desktop mouse to build snowmen.' : '轻触标题上的积雪就能扫雪。堆雪人请用电脑鼠标。']
       : en ? [
-        'Move the pointer across snowy letters or frames to brush off snow.',
-        'Scroll to the very bottom. Hold the left mouse button on the snow and drag sideways. Release to leave a snowball.',
-        'Roll two more balls from fresh snow. Release each over the first ball to build a snowman.'
+        'Drag sideways on the snow above a frame or along the screen bottom. Balls bounce apart and roll off edges.',
+        'Pick up a ball and drop it above another. Two make a snowman. A third adds a scarf. Move the mouse to catch its eye.',
+        'Lift the head to remove it. Lift the body or drop a heavy ball to collapse it. A sideways push tips it over. Fast flicks break the ball.'
       ] : [
-        '扫雪　用鼠标划过文字或画框上的积雪。',
-        '滚球　滚到「聊聊」最底部。在底边的白雪上按住鼠标左键，横着拖一段再松手。',
-        '堆雪人　从有雪的地方再滚两次，每次都对准第一颗雪球松手。'
+        '滚球　沿屏幕底边或画框上的雪横拖。慢慢提起，甩得太快会碎。',
+        '堆雪人　按住一颗雪球往上提，在另一颗正上方松手。两颗就有眼睛，第三颗添围巾。动动鼠标，它会看你。',
+        '拆雪人　头能摘下，提身体会塌，横推会倒。第四颗重球能把它砸成雪堆。'
       ];
     const heading = document.createElement('strong');
     heading.textContent = title;

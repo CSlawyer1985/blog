@@ -1,3 +1,4 @@
+import { playground } from './balls.js';
 const clamp = (x,a,b) => Math.min(b,Math.max(a,x));
 const random = Math.random;
 
@@ -70,7 +71,10 @@ export function start() {
   canvas.id = 'winter-snow';
   canvas.setAttribute('aria-hidden','true');
   canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35';
-  document.body.append(canvas);
+  const margin=document.createElement('div');
+  margin.setAttribute('aria-hidden','true');
+  margin.style.height='min(8vh,72px)';
+  document.body.append(canvas,margin);
   const ctrl = new AbortController();
   const on = (el,event,fn) => el.addEventListener(event,fn,{signal:ctrl.signal,passive:true});
   const plane = document.querySelector('.travelling-plane');
@@ -82,10 +86,11 @@ export function start() {
     const logo=el.matches(titles);
     const range=logo ? document.createRange() : null;
     range?.selectNodeContents(el);
-    surfaces.push({el,range,logo,foot:el.id==='contact',portrait:el.matches('.portrait__img'),balls:[]});
+    surfaces.push({el,range,logo,portrait:el.matches('.portrait__img')});
     observer.observe(el);
   }
-  const visible = new Set();
+  const bank={foot:true,x:0,el:canvas,active:true};
+  const visible = new Set([bank]);
   const observer = new IntersectionObserver(entries=>{
     for(const entry of entries) {
       const s = surfaces.find(v=>v.el===entry.target);
@@ -93,7 +98,7 @@ export function start() {
       if(entry.isIntersecting) visible.add(s); else visible.delete(s);
     }
   });
-  document.querySelectorAll([titles,frames,'#contact','.portrait__img'].join(',')).forEach(register);
+  document.querySelectorAll([titles,frames,'.portrait__img'].join(',')).forEach(register);
   const list=document.getElementById('writing-list');
   const articles=new MutationObserver(()=>{
     for(const s of [...surfaces]) {
@@ -108,9 +113,10 @@ export function start() {
     });
   });
   if(list) articles.observe(list,{childList:true,subtree:true});
-  let w,h,mobile,flakes,frame,last=0,drag,slow=0;
+  let w,h,mobile,flakes,frame,last=0,slow=0;
   const mouse={x:-500,y:-500,v:0};
   const dust=[];
+  const game=playground(canvas,c,mouse,dust,ctrl.signal);
   function flake(initial) {
     const z=random();
     return {x:random()*w,y:initial?random()*h:-6,r:.75+z*z*2.45,speed:15+z*48,phase:random()*7,v:0};
@@ -122,7 +128,10 @@ export function start() {
     canvas.width=w*scale; canvas.height=h*scale;
     c.setTransform(scale,0,0,scale,0,0);
     flakes=Array.from({length:mobile?48:clamp(Math.round(w*h/7100),100,180)},()=>flake(true));
-    drag=null;
+    game.reset();
+    Object.assign(bank,{width:w,y:h,base:new Float32Array(w),limit:mobile?15:Math.min(52,h*.058)});
+    bank.depth=initialSnow(bank);
+    bank.target=bank.depth.map((v,i)=>Math.min(bank.limit,v*.8+bank.limit*(.28+.13*Math.sin(i/87))));
     for(const s of surfaces) s.width=0;
   }
   resize();
@@ -130,11 +139,12 @@ export function start() {
   on(document.fonts,'loadingdone',()=>surfaces.forEach(s=>{if(s.logo)s.width=0;}));
 
   function measure(s) {
+    if(s.foot) return true;
     if(s.portrait && s.el.closest('.is-particle-ready:not(.is-base-visible)')) return false;
     if(s.range && s.range.getClientRects().length>1) return false;
     const b=(s.range || s.el).getBoundingClientRect();
     s.x=b.left;
-    s.y=s.foot?b.bottom-1:b.top;
+    s.y=b.top;
     const n=Math.round(b.width);
     if(n<2 || !b.height || s.y>h+90 || s.y+b.height<0) return false;
     if(n!==s.width) {
@@ -142,10 +152,10 @@ export function start() {
       const height=Math.round(b.height);
       if(s.logo) s.limit=clamp(height*.15,7,22);
       else if(s.portrait) s.limit=clamp(n*.025,7,14);
-      else s.limit=s.foot?24:clamp(n*.045,5,mobile?10:15);
+      else s.limit=clamp(n*.055,6,mobile?12:21);
       s.base=s.logo ? outline(s.el,n,height) : s.portrait ? shoulders(n,height) : new Float32Array(n);
       s.depth=initialSnow(s);
-      s.balls=[];
+
     }
     return true;
   }
@@ -160,7 +170,9 @@ export function start() {
       const left=Math.abs(b[i]-b[i-1])<4;
       const right=Math.abs(b[i]-b[i+1])<4;
       const slope=(left?d[i-1]-d[i]:0)+(right?d[i+1]-d[i]:0);
-      d[i]=clamp(d[i]+dt*(slope*7+.016*(limit*.45-d[i])),0,limit);
+      const target=s.foot?s.target[i]:limit*(.68+.12*Math.cos(i/28));
+      const refill=(target-d[i])*(d[i]>target ? .038 : .115);
+      d[i]=Math.max(0,d[i]+dt*(slope*7+refill));
       if(!left) c.moveTo(i,b[i]);
       c.lineTo(i,b[i]-d[i]);
       if(!right) {
@@ -169,30 +181,22 @@ export function start() {
         c.closePath();
       }
     }
-    c.fillStyle='#fcfeff';
+    if(s.foot) {
+      const gradient=c.createLinearGradient(0,-limit,0,0);
+      gradient.addColorStop(0,'#fff');
+      gradient.addColorStop(.68,'#f4f8fb');
+      gradient.addColorStop(1,'#dce6ed');
+      c.fillStyle=gradient;
+    } else c.fillStyle='#fcfeff';
     c.shadowColor='#485d7670'; c.shadowBlur=3; c.shadowOffsetY=2;
     c.fill();
     c.shadowBlur=c.shadowOffsetY=0;
     c.strokeStyle='#8ba5b969'; c.lineWidth=.8; c.stroke();
-    for(const ball of s.balls) drawBall(ball);
+
     c.restore();
   }
   function dot(x,y,r,color) {
     c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fillStyle=color; c.fill();
-  }
-  function drawBall({x,r,count}) {
-    let y=-5;
-    for(let i=0;i<count;i++) {
-      y-=r;
-      const shade=c.createRadialGradient(x-r*.3,y-r*.5,0,x,y,r);
-      shade.addColorStop(0,'white'); shade.addColorStop(.75,'#edf5fa'); shade.addColorStop(1,'#aec3d1');
-      dot(x,y,r,shade);
-      if(i===2) {
-        for(const side of [-1,1]) dot(x+side*r*.34,y-r*.2,1.1,'#403632');
-        c.fillStyle='#cc592a'; c.beginPath(); c.moveTo(x,y); c.lineTo(x+r*.85,y+1); c.lineTo(x,y+2); c.fill();
-      } else if(count>1) dot(x,y,1.3,'#514842');
-      y-=r*.82; r*=.79;
-    }
   }
   function hit(e) {
     for(const s of visible) {
@@ -202,30 +206,15 @@ export function start() {
       if(distance>=-2 && distance<s.depth[i]+(s.foot ? 12 : 5)) return {s,i};
     }
   }
-  window.addEventListener('selectstart',e=>{if(drag)e.preventDefault();},{signal:ctrl.signal});
+  window.addEventListener('selectstart',e=>{if(game.dragging)e.preventDefault();},{signal:ctrl.signal});
   on(window,'pointerdown',e=>{
-    if(e.button!==0 || e.target.closest('a,button,input,video,textarea')) return;
+    if(e.button!==0 || e.target.closest('button,input,video,textarea,nav,#winter-help')) return;
     const target=hit(e);
-    if(!target) return;
-    if(mobile) return sweep(target);
-    const {s,i}=target;
-    if(!s.foot || s.width<40 || drag || s.balls.length>=4) return;
-
-    const ball={x:i,r:4,count:1};
-    s.balls.push(ball);
-    drag={s,ball};
+    if(mobile) {if(target) sweep(target);return;}
+    if(!game.pick(e.clientX,e.clientY+scrollY) && e.target.closest('a')) return;
+    game.grab(e,target);
   });
-  function release() {
-    if(!drag) return;
-    const {s,ball}=drag;
-    drag=null;
-    const other=s.balls.find(b=>b!==ball && Math.abs(b.x-ball.x)<b.r+ball.r);
-    if(other || ball.r<5 || s.balls.length>3) {
-      s.balls.pop();
-      if(other && other.count<3 && ball.r>=5) other.count++;
-    }
-  }
-  for(const event of ['pointerup','pointercancel','blur']) on(window,event,release);
+  for(const event of ['pointerup','pointercancel','blur']) on(window,event,game.release);
   function sweep({s,i}) {
     for(let j=Math.max(0,i-18);j<Math.min(s.width,i+19);j++){
       if(!Number.isFinite(s.base[j])) continue;
@@ -238,20 +227,13 @@ export function start() {
     if(mobile) return;
     mouse.v=clamp((e.clientX-mouse.x)*8,-170,170);
     mouse.x=e.clientX; mouse.y=e.clientY;
-    if(!drag) {
+    if(game.dragging) return game.move(e);
+    if(!e.buttons && !game.pick(mouse.x,mouse.y+scrollY)) {
       const target=hit(e);
-      if(target && !e.buttons) sweep(target);
-      return;
+      if(target && !target.s.foot) sweep(target);
     }
-    const {s,ball}=drag;
-    const x=clamp(Math.round(mouse.x-s.x),16,s.width-17);
-    for(let j=ball.x;j!==x;j+=Math.sign(x-j)) {
-      ball.r=Math.min(16,Math.sqrt(ball.r**2+s.depth[j]*.19));
-      s.depth[j]*=.16;
-    }
-    ball.x=x;
   });
-  on(document,'pointerleave',()=>{mouse.x=-500;release();});
+  on(document,'pointerleave',e=>{mouse.x=-500;game.release(e);});
   function tick(time) {
     frame=requestAnimationFrame(tick);
     const elapsed=time-last;
@@ -281,7 +263,7 @@ export function start() {
         const top=s.y+s.base[i]-s.depth[i];
         if(prev<=top && f.y>=top) {
           for(let j=Math.max(0,i-7);j<=Math.min(s.width-1,i+7);j++)
-            s.depth[j]=Math.min(s.limit,s.depth[j]+(1-Math.abs(i-j)/8)*f.r);
+            if(s.depth[j]<s.limit) s.depth[j]=Math.min(s.limit,s.depth[j]+(1-Math.abs(i-j)/8)*f.r*2);
           f.y=h+8; break;
         }
       }
@@ -289,7 +271,9 @@ export function start() {
       dot(f.x,f.y+.45,f.r+.45,'#718fa95c');
       dot(f.x,f.y,f.r,'#ffffffec');
     }
-    for(const s of active) pile(s,dt);
+    for(const s of active) if(!s.foot) pile(s,dt);
+    pile(bank,dt);
+    game.update(active,dt);
     for(let i=dust.length-1;i>=0;i--) {
       const a=dust[i]; a.t+=dt;
       dot(a.x+a.v*a.t,a.y-75*a.t+195*a.t*a.t,1.4,'#cedde7');
@@ -306,5 +290,5 @@ export function start() {
   }
   on(document,'visibilitychange',resume);
   resume();
-  return ()=>{ctrl.abort();observer.disconnect();articles.disconnect();cancelAnimationFrame(frame);canvas.remove();};
+  return ()=>{ctrl.abort();observer.disconnect();articles.disconnect();cancelAnimationFrame(frame);margin.remove();canvas.remove();};
 }
