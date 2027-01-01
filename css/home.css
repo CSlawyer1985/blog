@@ -1260,6 +1260,7 @@ body.flight-on .plane-trail{display:block;}
   font-size:13px;font-weight:500;line-height:1.45;color:#f2eee6;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
+.speak__pick-title--full{display:block;overflow:visible;overflow-wrap:anywhere;}
 .speak__pick-dur{
   font-size:10px;letter-spacing:.1em;
   color:var(--muted);font-variant-numeric:tabular-nums;
